@@ -1,4 +1,5 @@
 import { X } from 'lucide-react'
+import { motion } from 'motion/react'
 import type { FC } from 'react'
 
 import type { Toast as ToastType, ToastData } from '../../context/ToastContext'
@@ -19,11 +20,14 @@ export const Toast: FC<Props> = ({ toast }) => {
   const { message, type, options, close } = toast
 
   return (
-    <div
+    <motion.div
+      initial={{ y: 48, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ ease: 'easeIn' }}
       className={classNames(
         'min-w-30 max-w-sm px-4 py-3 rounded-2xl shadow-lg',
         variants[type],
-        'transform transition-all duration-600 opacity-100 translate-y-0',
       )}
     >
       <div className="flex justify-between items-center">
@@ -37,6 +41,6 @@ export const Toast: FC<Props> = ({ toast }) => {
           </button>
         )}
       </div>
-    </div>
+    </motion.div>
   )
 }

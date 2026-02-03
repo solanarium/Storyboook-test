@@ -1,3 +1,4 @@
+import { AnimatePresence } from 'motion/react'
 import { type FC, type PropsWithChildren, useState } from 'react'
 
 import {
@@ -50,9 +51,11 @@ export const Toaster: FC<PropsWithChildren> = ({ children }) => {
       }}
     >
       <div className="grid gap-2 fixed bottom-4 right-4">
-        {toasts.map((toast) => {
-          return <Toast key={toast.id} toast={toast} />
-        })}
+        <AnimatePresence>
+          {toasts.map((toast) => {
+            return <Toast key={toast.id} toast={toast} />
+          })}
+        </AnimatePresence>
       </div>
       {children}
     </ToastContext>
