@@ -15,6 +15,12 @@ export const Toaster: FC<PropsWithChildren> = ({ children }) => {
     return (message: string, options?: ToastOptions) => {
       const id = crypto.randomUUID()
 
+      const timer = setTimeout(() => {
+        setToasts((prev) => {
+          return prev.filter((toast) => toast.id !== id)
+        })
+      }, options?.duration || 2000)
+
       setToasts((prev) => {
         return [
           ...prev,
@@ -24,6 +30,7 @@ export const Toaster: FC<PropsWithChildren> = ({ children }) => {
             message,
             options,
             close: function () {
+              clearTimeout(timer)
               setToasts((prev) => {
                 return prev.filter((toast) => toast.id !== id)
               })
@@ -31,11 +38,6 @@ export const Toaster: FC<PropsWithChildren> = ({ children }) => {
           },
         ]
       })
-      setTimeout(() => {
-        setToasts((prev) => {
-          return prev.filter((toast) => toast.id !== id)
-        })
-      }, options?.duration || 2000)
     }
   }
 
